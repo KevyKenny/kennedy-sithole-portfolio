@@ -105,7 +105,7 @@ const experience = {
             {
                 company: 'Zimotely LLC/ Homesnappers LLC.',
                 timeframe: 'September 2024 - June 2025',
-                role: 'Part-Time Develope',
+                role: 'Part-Time Developer',
                 achievements: [
                     <>Developed full-stack applications using ReactJS, NextJS, Ionic, Node.js, and Express for robust back-end 
                     services.</>,
@@ -120,11 +120,11 @@ const experience = {
                 timeframe: 'June 2025 - Present',
                 role: 'Software Engineer I',
                 achievements: [
-                    <>Develop and maintain full-stack web applications using ReactJS, NextJS, Node.js, and Express with modern 
-                    UI components built using Shadcn and Tailwind CSS.</>,
-                    <>Database solutions using Supabase with PostgreSQL and MongoDB.</>,
-                    <>Collaborate with cross-functional teams using Jira for project management, delivering scalable features, and 
-                    maintaining code quality through agile development practices.</>,
+                    <>Develop and maintain full-stack features across a Turborepo monorepo, building admin and client-facing applications with React, Next.js, TypeScript, Shadcn UI, and Tailwind CSS.</>,
+                    <>Design and implement REST APIs with Node.js and Fastify, including data models, controllers, route guards, and role-based access for admin and marketing workflows.</>,
+                    <>Integrate MongoDB with Mongoose for schema design, migrations, and backend data persistence across core platform features.</>,
+                    <>Implement secure AWS S3 file uploads (presigned URLs), media preview flows, and third-party integrations including Stripe for payments.</>,
+                    <>Collaborate with cross-functional teams using Jira in an agile environment, delivering scalable features while maintaining code quality through reviews, testing (Jest, Playwright), and consistent UI patterns.</>,
                 ],
                 images: [ ]
             },

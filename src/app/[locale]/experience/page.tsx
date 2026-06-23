@@ -1,20 +1,51 @@
-"use client";
-
 import { Flex, Heading, Text } from '@/once-ui/components';
 import { baseURL, renderContent } from '@/app/resources';
+import styles from '@/components/experience/experience.module.scss';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
-export default function Experience(
-    { params: {locale}}: { params: { locale: string }}
+export async function generateMetadata(
+    { params: { locale } }: { params: { locale: string } }
 ) {
+    const t = await getTranslations();
+    const { experience } = renderContent(t);
+
+    const title = experience.work?.title ?? experience.title;
+    const description = experience.description;
+    const ogImage = `https://${baseURL}/og?title=${encodeURIComponent(title)}`;
+
+    return {
+        title,
+        description,
+        openGraph: {
+            title,
+            description,
+            type: 'website',
+            url: `https://${baseURL}/${locale}/experience`,
+            images: [{ url: ogImage, alt: title }],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: [ogImage],
+        },
+    };
+}
+
+export default function Experience(
+    { params: { locale } }: { params: { locale: string } }
+) {
+    unstable_setRequestLocale(locale);
     const t = useTranslations();
     const { person, experience } = renderContent(t);
 
     return (
         <Flex
-			fillWidth maxWidth="m"
-			direction="column"
-			gap="8">
+            fillWidth
+            maxWidth="m"
+            direction="column"
+            gap="8">
             <script
                 type="application/ld+json"
                 suppressHydrationWarning
@@ -33,87 +64,73 @@ export default function Experience(
                     }),
                 }}
             />
-            
-            {/* Work Experience Section */}
+
             {experience.work?.display && (
-                <Flex direction="column" gap="8">
-                    <Flex direction="column" gap="4">
+                <Flex direction="column" gap="l">
+                    <Flex direction="column" gap="4" marginBottom="4">
                         <Heading variant="display-strong-m">{experience.work.title}</Heading>
-                        <Text variant="body-default-m" color="neutral-medium">Professional journey and career milestones</Text>
+                        <Text variant="body-default-m" onBackground="neutral-weak">
+                            {experience.description}
+                        </Text>
                     </Flex>
-                    <Flex direction="column" gap="8">
+
+                    <div className={styles.timeline}>
                         {experience.work.experiences.map((exp, index) => (
-                            <Flex 
-                                key={index} 
-                                direction="column" 
-                                gap="8" 
-                                padding="8" 
-                                background="surface" 
-                                radius="l-4" 
-                                border="neutral-medium" 
-                                borderStyle="solid-1"
-                                shadow="l"
-                                style={{
-                                    background: 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)',
-                                    backdropFilter: 'blur(8px)',
-                                    border: '1px solid rgba(255,255,255,0.12)',
-                                    boxShadow: '0 4px 20px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.08)'
-                                }}
-                            >
-                                <Flex direction="column" gap="4">
-                                    <Flex justifyContent="space-between" alignItems="flex-start" wrap gap="4">
+                            <article
+                                key={`${exp.company}-${exp.timeframe}-${index}`}
+                                className={styles.entry}>
+                                <span className={styles.dot} aria-hidden="true" />
+
+                                <Flex
+                                    fillWidth
+                                    direction="column"
+                                    gap="m">
+                                    <Flex
+                                        fillWidth
+                                        justifyContent="space-between"
+                                        alignItems="flex-start"
+                                        wrap
+                                        gap="4">
                                         <Flex direction="column" gap="2">
-                                            <Heading variant="heading-strong-l">{exp.company}</Heading>
-                                            <Text variant="body-strong-m" color="brand">{exp.role}</Text>
-                                        </Flex>
-                                        <Flex
-                                            padding="4"
-                                            background="brand-strong"
-                                            radius="m-4"
-                                            style={{
-                                                color: 'white',
-                                                fontWeight: '600',
-                                                fontSize: '0.875rem'
-                                            }}
-                                        >
-                                            <Text variant="body-default-s" color="white">
-                                                {exp.timeframe}
+                                            <Text
+                                                id={exp.company}
+                                                variant="heading-strong-l">
+                                                {exp.company}
+                                            </Text>
+                                            <Text
+                                                variant="heading-default-xs"
+                                                onBackground="neutral-weak">
+                                                {exp.role}
                                             </Text>
                                         </Flex>
+                                        <Text
+                                            variant="heading-default-xs"
+                                            onBackground="neutral-weak"
+                                            style={{ whiteSpace: 'nowrap' }}>
+                                            {exp.timeframe}
+                                        </Text>
                                     </Flex>
-                                </Flex>
-                                <Flex direction="column" gap="4">
-                                    <Text variant="body-strong-s" color="brand" style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.3px' }}>
-                                        Key Duties and Responsibilities:
-                                    </Text>
-                                    <Flex direction="column" gap="4">
+
+                                    <p className={styles.dutiesLabel}>
+                                        Key Duties and Responsibilities
+                                    </p>
+
+                                    <ul className={styles.achievements}>
                                         {exp.achievements.map((achievement, achIndex) => (
-                                            <Flex key={achIndex} gap="4" alignItems="flex-start">
-                                                <Flex 
-                                                    style={{
-                                                        width: '8px',
-                                                        height: '8px',
-                                                        borderRadius: '50%',
-                                                        backgroundColor: 'var(--color-brand)',
-                                                        marginTop: '10px',
-                                                        flexShrink: 0,
-                                                        boxShadow: '0 0 8px rgba(0, 150, 255, 0.5)'
-                                                    }}
-                                                />{" "}
-                                                <Text variant="body-default-s" style={{ 
-                                                    lineHeight: '1.6',
-                                                    color: 'rgba(255,255,255,0.85)',
-                                                    fontSize: '0.9rem'
-                                                }}>
+                                            <li key={achIndex} className={styles.achievement}>
+                                                <Text
+                                                    as="span"
+                                                    variant="body-default-m"
+                                                    onBackground="neutral-weak">
                                                     {achievement}
                                                 </Text>
-                                            </Flex>
+                                            </li>
                                         ))}
-                                    </Flex>
+                                    </ul>
                                 </Flex>
-                            </Flex>
+                            </article>
                         ))}
-                    </Flex>
+                    </div>
                 </Flex>
             )}
         </Flex>
