@@ -1,7 +1,7 @@
 import { Flex, Heading, Text } from '@/once-ui/components';
 import { baseURL, renderContent } from '@/app/resources';
 import styles from '@/components/experience/experience.module.scss';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 export async function generateMetadata(
@@ -36,7 +36,7 @@ export async function generateMetadata(
 export default function Experience(
     { params: { locale } }: { params: { locale: string } }
 ) {
-    unstable_setRequestLocale(locale);
+    setRequestLocale(locale);
     const t = useTranslations();
     const { person, experience } = renderContent(t);
 

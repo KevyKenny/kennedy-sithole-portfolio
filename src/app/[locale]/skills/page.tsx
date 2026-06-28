@@ -1,6 +1,6 @@
 import { Flex, Heading, Text } from '@/once-ui/components';
 import { baseURL, renderContent } from '@/app/resources';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 import {
     SiHtml5, SiCss3, SiJavascript, SiTypescript, SiPython,
@@ -37,7 +37,7 @@ export async function generateMetadata(
 export default function Skills(
     { params: {locale}}: { params: { locale: string }}
 ) {
-    unstable_setRequestLocale(locale);
+    setRequestLocale(locale);
     const t = useTranslations();
     const { person } = renderContent(t);
 

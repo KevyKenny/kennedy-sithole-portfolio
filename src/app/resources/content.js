@@ -103,7 +103,7 @@ const experience = {
                 images: [ ]
             },
             {
-                company: 'Zimotely LLC/ Homesnappers LLC.',
+                company: 'Zimotely LLC / Home Snappers LLC.',
                 timeframe: 'September 2024 - June 2025',
                 role: 'Part-Time Developer',
                 achievements: [

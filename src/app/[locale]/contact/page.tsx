@@ -1,6 +1,6 @@
 import { Flex, Heading, Text, Button, Icon } from '@/once-ui/components';
 import { baseURL, renderContent } from '@/app/resources';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { useTranslations } from 'next-intl';
 
 export async function generateMetadata(
@@ -41,7 +41,7 @@ export async function generateMetadata(
 export default function Contact(
     { params: {locale}}: { params: { locale: string }}
 ) {
-    unstable_setRequestLocale(locale);
+    setRequestLocale(locale);
 
     const t = useTranslations();
     const { person, contact } = renderContent(t);

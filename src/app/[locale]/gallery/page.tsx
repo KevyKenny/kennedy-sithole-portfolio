@@ -1,6 +1,6 @@
 import { Flex, Heading } from '@/once-ui/components';
 import { baseURL } from '@/app/resources';
-import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SmartImage } from '@/once-ui/components';
 
 export async function generateMetadata(
@@ -28,7 +28,7 @@ export async function generateMetadata(
 export default function Gallery(
     { params: {locale}}: { params: { locale: string }}
 ) {
-    unstable_setRequestLocale(locale);
+    setRequestLocale(locale);
 
     const images = [
         { src: '/images/gallery/img-01.jpg', orientation: 'vertical' },
