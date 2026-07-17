@@ -2,9 +2,13 @@
 
 # dependencies
 /node_modules
+/legacy/node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+
+# legacy build
+/legacy/.next
 
 # testing
 /coverage
