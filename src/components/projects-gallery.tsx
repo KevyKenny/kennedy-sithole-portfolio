@@ -130,7 +130,7 @@ function ProjectDetails({ project }: { project: Project }) {
           rel="noopener noreferrer"
           className={cn(buttonVariants({ size: "sm" }), "gap-1.5")}
         >
-          Live Demo <ExternalLink className="size-3.5" />
+          {project.link ? "Live Demo" : "Coming Soon"} <ExternalLink className="size-3.5" />
         </a>
       </div>
     </div>

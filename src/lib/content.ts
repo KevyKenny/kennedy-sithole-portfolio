@@ -186,6 +186,33 @@ export const projects = [
       "/images/projects/project-01/listing.jpg",
     ],
   },
+  
+  {
+    title: "TillMate",
+    type: "mobile" as const,
+    timeframe: "May – July 2026",
+    description:
+      "Offline-first mobile point-of-sale for small shops and side hustles. Record sales, track stock and capital, and see real profit without spreadsheets — built for unreliable connectivity.",
+    technologies: [
+      "Expo",
+      "React Native",
+      "Supabase",
+      "SQLite",
+      "TypeScript",
+    ],
+    features: [
+      "Tap-to-sell POS with cash checkout",
+      "Inventory and capital-aware stock management",
+      "Finance ledger with profit and sales reports",
+    ],
+    link: "", // add Play Store or APK demo URL when ready
+    images: [
+      "/images/projects/project-04/01.jpg",
+      "/images/projects/project-04/02.jpg",
+      "/images/projects/project-04/03.jpg",
+      "/images/projects/project-04/04.jpg",
+    ],
+  },
   {
     title: "Drums",
     type: "web" as const,

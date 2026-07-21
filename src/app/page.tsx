@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export default function HomePage() {
   const featured = projects.filter((p) =>
-    ["Sell Cattle", "Real Time Messages"].includes(p.title)
+    ["Sell Cattle", "TillMate"].includes(p.title)
   );
   const marqueeItems = [...home.marquee, ...home.marquee];
 
@@ -94,7 +94,7 @@ export default function HomePage() {
         <SiteContainer>
           <Eyebrow>Selected work</Eyebrow>
           <h2 className="font-display text-[clamp(1.7rem,3vw,2.2rem)] font-semibold tracking-tight">
-            Featured products
+            Featured projects
           </h2>
           <p className="mb-14 mt-3 max-w-md text-muted-foreground">
             A snapshot of what I&apos;ve shipped — full case studies on the Work
@@ -102,33 +102,53 @@ export default function HomePage() {
           </p>
 
           <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-            {featured.map((project) => (
+            {featured.map((project) => {
+              const mobilePair =
+                project.type === "mobile" && project.images.length > 0
+                  ? [
+                      project.images[0],
+                      project.images[project.images.length - 1],
+                    ]
+                  : [];
+
+              return (
               <Link
                 key={project.title}
                 href="/projects"
                 className="group overflow-hidden rounded-2xl border border-border bg-elevated transition-all duration-300 hover:-translate-y-1 hover:border-white/12"
               >
-                <div
-                  className={
-                    project.type === "mobile"
-                      ? "relative flex h-[340px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_20%,#1a2634,#0c1929)]"
-                      : "relative aspect-video overflow-hidden bg-gradient-to-br from-[#0c1929] to-[#122335]"
-                  }
-                >
-                  {project.images[0] ? (
-                    <Image
-                      src={project.images[0]}
-                      alt={project.title}
-                      fill
-                      className={
-                        project.type === "mobile"
-                          ? "object-contain p-8 transition-transform duration-500 group-hover:scale-[1.02]"
-                          : "object-contain p-5 transition-transform duration-500 group-hover:scale-[1.02]"
-                      }
-                      sizes="(max-width: 1024px) 100vw, 60vw"
-                    />
-                  ) : null}
-                </div>
+                {project.type === "mobile" ? (
+                  <div className="relative flex h-[340px] items-center justify-center gap-3 bg-[radial-gradient(circle_at_50%_20%,#1a2634,#0c1929)] px-4 py-6 sm:gap-4 sm:px-6">
+                    {mobilePair.map((src, index) => (
+                      <div
+                        key={src}
+                        className="relative h-full w-[min(42%,160px)] overflow-hidden rounded-2xl border border-white/10 bg-[#0e1a26] shadow-[0_16px_40px_rgba(0,0,0,0.45)]"
+                      >
+                        <Image
+                          src={src}
+                          alt={`${project.title} screenshot ${index === 0 ? "first" : "last"}`}
+                          fill
+                          className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                          sizes="160px"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="relative aspect-video bg-gradient-to-br from-[#0c1929] to-[#122335] p-5">
+                    {project.images[0] ? (
+                      <div className="relative size-full overflow-hidden rounded-xl">
+                        <Image
+                          src={project.images[0]}
+                          alt={project.title}
+                          fill
+                          className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                          sizes="(max-width: 1024px) 100vw, 60vw"
+                        />
+                      </div>
+                    ) : null}
+                  </div>
+                )}
                 <div className="px-6 py-5">
                   <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted-foreground">
                     {project.type === "mobile" ? "Mobile" : "Web"} ·{" "}
@@ -142,7 +162,8 @@ export default function HomePage() {
                   </p>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </SiteContainer>
       </section>
